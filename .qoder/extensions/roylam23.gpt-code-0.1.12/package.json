@@ -1,0 +1,199 @@
+{
+	"name": "gpt-code",
+	"displayName": "GPT Code",
+	"description": "GPT powered code assistant (Support multi language, sentiment and mode)",
+	"repository": "https://github.com/Roylam23",
+	"publisher": "Roylam23",
+	"version": "0.1.12",
+	"icon": "images/logo.png",
+	"engines": {
+		"vscode": "^1.76.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Snippets",
+		"Data Science",
+		"Machine Learning",
+		"Testing"
+	],
+	"keywords": [
+		"ai",
+		"gpt",
+		"gpt-3",
+		"chatgpt",
+		"chat",
+		"code copilot",
+		"code assistant",
+		"code generator",
+		"code refactoring",
+		"code explain",
+		"code completion",
+		"code snippet"
+	],
+	"activationEvents": [],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"configuration": {
+			"title": "GPT Code",
+			"properties": {
+				"gpt-code.nickname": {
+					"type": "string",
+					"default": "You",
+					"description": "Display name in GPT Code."
+				},
+				"gpt-code.apiKey": {
+					"type": "string",
+					"default": "",
+					"description": "OpenAI API."
+				},
+				"gpt-code.apiUrl": {
+					"type": "string",
+					"default": "https://api.openai.com",
+					"description": "OpenAI proxy api url."
+				},
+				"gpt-code.maxToken": {
+					"type": "number",
+					"default": 500,
+					"description": "OpenAI max token."
+				},
+				"gpt-code.OpenAIModel": {
+					"type": "string",
+					"items": {
+						"type": "string"
+					},
+					"enum": [
+						"gpt-3.5-turbo",
+						"gpt-4"
+					],
+					"default": "gpt-3.5-turbo",
+					"description": "OpenAI model."
+				}
+			}
+		},
+		"viewsContainers": {
+			"activitybar": [
+				{
+					"id": "gpt-code-view",
+					"title": "GPT Code",
+					"icon": "images/logo.svg"
+				}
+			]
+		},
+		"views": {
+			"gpt-code-view": [
+				{
+					"type": "webview",
+					"id": "gpt-code",
+					"name": "GPT Code",
+					"icon": "images/logo.svg",
+					"contextualTitle": "GPT-Code"
+				}
+			]
+		},
+		"menus": {
+			"editor/context": [
+				{
+					"command": "gpt-code.generateCode",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "gpt-code.refactorCode",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "gpt-code.explainCode",
+					"when": "editorTextFocus"
+				},
+				{
+					"command": "gpt-code.openSettings",
+					"when": "editorTextFocus"
+				}
+			],
+			"view/item": [
+				{
+					"command": "gpt-code.generateCode",
+					"when": "view == gpt-code"
+				},
+				{
+					"command": "gpt-code.refactorCode",
+					"when": "view == gpt-code"
+				},
+				{
+					"command": "gpt-code.explainCode",
+					"when": "view == gpt-code"
+				}
+			]
+		},
+		"commands": [
+			{
+				"command": "gpt-code.explainCode",
+				"title": "GPT Explain Code"
+			},
+			{
+				"command": "gpt-code.generateCode",
+				"title": "GPT Generate Code"
+			},
+			{
+				"command": "gpt-code.refactorCode",
+				"title": "GPT Refactor Code"
+			},
+			{
+				"command": "gpt-code.openSettings",
+				"title": "GPT Open Settings"
+			},
+			{
+				"command": "gpt-code.configure",
+				"title": "GPT Code Configure"
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run package",
+		"compile": "webpack",
+		"watch": "webpack --watch",
+		"package": "webpack --mode production --devtool hidden-source-map",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "npm run compile-tests && npm run compile && npm run lint",
+		"lint": "eslint src --ext ts",
+		"test": "node ./out/test/runTest.js"
+	},
+	"devDependencies": {
+		"@types/glob": "^8.1.0",
+		"@types/isomorphic-fetch": "^0.0.36",
+		"@types/mocha": "^10.0.1",
+		"@types/node": "16.x",
+		"@types/react": "^18.0.29",
+		"@types/react-dom": "^18.0.11",
+		"@types/vscode": "^1.76.0",
+		"@typescript-eslint/eslint-plugin": "^5.53.0",
+		"@typescript-eslint/parser": "^5.53.0",
+		"@vscode/test-electron": "^2.2.3",
+		"eslint": "^8.34.0",
+		"glob": "^8.1.0",
+		"mocha": "^10.2.0",
+		"ts-loader": "^9.4.2",
+		"typescript": "^4.9.5",
+		"webpack": "^5.75.0",
+		"webpack-cli": "^5.0.1"
+	},
+	"dependencies": {
+		"@tailwindcss/typography": "^0.5.9",
+		"@types/node-fetch": "^2.6.2",
+		"autoprefixer": "^10.4.14",
+		"axios": "^1.3.4",
+		"classnames": "^2.3.2",
+		"dotenv": "^16.0.3",
+		"node-fetch": "^3.3.1",
+		"openai": "^3.2.1",
+		"react": "^18.2.0",
+		"react-dom": "^18.2.0",
+		"svelte": "^3.57.0",
+		"tailwindcss": "^3.2.7"
+	},
+	"__metadata": {
+		"installedTimestamp": 1769691702273,
+		"targetPlatform": "undefined",
+		"size": 7890132
+	}
+}
